@@ -10,6 +10,7 @@ import Badge from "./components/badge";
 import Button from "./components/button";
 import ButtonIcon from "./components/button-icon";
 import InputText from "./components/input-text";
+import InputCheckBox from "./components/input-checkbox";
 
 export default function App() {
 
@@ -48,8 +49,12 @@ export default function App() {
         <ButtonIcon icon={TrashIcon} variant="tertiary" />
       </div>
 
-      <div>
+      <div className="flex gap-1">
         <InputText />
+      </div>
+
+      <div className="flex gap-1">
+        <InputCheckBox  />
       </div>
     </div>
   )
