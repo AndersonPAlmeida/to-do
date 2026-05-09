@@ -7,6 +7,7 @@ import PlusIcon from "./assets/icons/plus.svg?react";
 import SpinnerIcon from "./assets/icons/spinner.svg?react";
 import Icon from "./components/icon";
 import Badge from "./components/badge";
+import Button from "./components/button";
 
 export default function App() {
 
@@ -28,9 +29,14 @@ export default function App() {
         <Icon svg={XIcon} />
       </div>
 
-      <div>
+      <div className="flex gap-1">
         <Badge variant="secondary">5</Badge>
         <Badge variant="primary">2 de 5</Badge>
+      </div>
+
+      <div className="flex gap-1">
+        <Button icon={PlusIcon}>Nova tarefa</Button>
+        <Button icon={PlusIcon} disabled>Excluir tarefa</Button>
       </div>
     </div>
   )
