@@ -11,6 +11,7 @@ import Button from "./components/button";
 import ButtonIcon from "./components/button-icon";
 import InputText from "./components/input-text";
 import InputCheckBox from "./components/input-checkbox";
+import Card from "./components/card";
 
 export default function App() {
 
@@ -49,12 +50,16 @@ export default function App() {
         <ButtonIcon icon={TrashIcon} variant="tertiary" />
       </div>
 
-      <div className="flex gap-1">
+      <div>
         <InputText />
       </div>
 
       <div className="flex gap-1">
         <InputCheckBox  />
+      </div>
+
+      <div>
+        <Card size="md">Hello World</Card>
       </div>
     </div>
   )
