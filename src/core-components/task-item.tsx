@@ -10,6 +10,7 @@ import XIcon from "../assets/icons/x.svg?react"
 import InputText from "../components/input-text";
 import { Task, TaskState } from "../models/task";
 import { cx } from "class-variance-authority";
+import useTask from "../hooks/use-task";
 
 interface TaskItemProps {
   task: Task
@@ -17,7 +18,8 @@ interface TaskItemProps {
 
 export default function TaskItem({task}: TaskItemProps) {
   const [isEditing, setIsEditing] = useState(task?.state === TaskState.Creating)
-  const [taskTitle, setTaskTitle] = useState('')
+  const [taskTitle, setTaskTitle] = useState(task.title || '')
+  const {updateTask} = useTask()
 
   function handleEditTask() {
     setIsEditing(true)
@@ -33,8 +35,8 @@ export default function TaskItem({task}: TaskItemProps) {
 
   function handleSaveTask(e:FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    console.log({id: task.id, title: taskTitle});
 
+    updateTask(task.id, {title: taskTitle})
     setIsEditing(false)
     
   }
@@ -59,7 +61,13 @@ export default function TaskItem({task}: TaskItemProps) {
         </div>
       ) : (
         <form onSubmit={handleSaveTask} className="flex items-center gap-4">
-          <InputText className="flex-1" onChange={handleChangeTaskTitle} required autoFocus/>
+          <InputText 
+            className="flex-1" 
+            onChange={handleChangeTaskTitle} 
+            required 
+            autoFocus
+            value={taskTitle}
+          />
           <div className="flex gap-1">
             <ButtonIcon type="button" icon={XIcon} variant="secondary" onClick={handleExitEditTask}/>
             <ButtonIcon type="submit" icon={CheckIcon} variant="primary" />
